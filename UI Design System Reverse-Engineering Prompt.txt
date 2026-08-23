@@ -1,0 +1,139 @@
+Analyze the entire existing codebase and identify the complete UI/UX visual design system used across the project.
+
+STRICT SCOPE RULE:
+Do not explain what the project does, its purpose, business logic, features, functionality, architecture, tech stack, or domain. Do not mention the project name or any domain-specific terms. Focus exclusively on visual design, styling, theme, and design language — as if you are reverse-engineering a design spec for a style guide, not describing an app.
+
+FILES TO INSPECT:
+- Global CSS / SCSS / Tailwind config files
+- Component-level styles
+- Layout files
+- Theme / design-token config files
+- UI components (buttons, cards, forms, inputs, modals, navigation, headers, footers)
+- Typography definitions
+- Icons and illustrations
+- Gradients, shadows, borders, backgrounds
+- Responsive/media-query styling
+- Dark/light theme configs
+- Hover, focus, active, disabled, and transition states
+
+Provide a detailed analysis in the following structure:
+
+1. OVERALL VISUAL THEME
+- Design style (minimal / modern / futuristic / premium / playful / corporate / editorial etc.)
+- Visual personality and aesthetic
+- Visual hierarchy and density
+- Consistency of the design language
+
+2. COLOR SYSTEM
+For every significant color:
+- Name/purpose, HEX, RGB (if identifiable), where used, classification (primary/secondary/accent/background/surface/text/border/status)
+Also explicitly identify:
+- Primary, Secondary, Accent
+- Main background, Secondary background, Surface/card background
+- Primary text, Secondary text, Muted text
+- Border color
+- Success, Warning, Error/Danger, Info colors
+- Exact CSS variable/token names and values if they exist
+
+3. COLOR CONTRAST
+Analyze contrast between:
+- Background ↔ primary text
+- Background ↔ secondary text
+- Cards ↔ text
+- Buttons ↔ button text
+- Accent backgrounds ↔ text
+- Borders ↔ backgrounds
+Estimate WCAG contrast ratios and classify as AAA / AA / AA Large / Fail. Flag any low-contrast combinations.
+
+4. TYPOGRAPHY SYSTEM
+- Font family/stack (primary, secondary, heading, body, monospace if present)
+- H1–H3 sizes, body size, small text size
+- Font weights, line heights, letter spacing, text transforms
+- Exact CSS values wherever available
+
+5. SPACING SYSTEM
+- Page padding, section spacing, component spacing
+- Card/button/input padding, grid gaps, vertical rhythm
+- Whether a consistent scale (4px/8px/etc.) is followed
+
+6. BORDER & RADIUS SYSTEM
+- Border widths, colors, styles
+- Radius values and hierarchy for buttons, inputs, cards, containers, modals, images, badges, pills
+
+7. SHADOWS & ELEVATION
+- X/Y offset, blur, spread, opacity/color for each shadow
+- Component usage and elevation hierarchy (subtle → prominent)
+
+8. BACKGROUNDS & SURFACES
+- Page, section, card, input, nav, and modal backgrounds
+- Overlays, glassmorphism, gradients, patterns, background images
+- Exact values where possible
+
+9. BUTTONS & INTERACTIVE ELEMENTS
+For primary/secondary/outline/ghost/icon/destructive buttons, links, CTAs:
+- Background, text color, border, radius, padding, font weight
+- Hover/active/focus/disabled states, transitions/animations
+
+10. CARDS & CONTAINERS
+- Card design, container widths, padding, border, radius, shadow, background
+- Hover behavior, grid structure, visual hierarchy
+
+11. NAVIGATION & HEADER
+- Header height, background, spacing, typography
+- Active/hover nav states, logo sizing
+- Mobile nav styling, sticky/fixed behavior (visual only)
+
+12. FORMS & INPUTS
+- Input height/width, border, radius, background, placeholder color
+- Label styling, focus ring, error/success/disabled states
+- Select/dropdown and checkbox/radio styling
+
+13. ICONS & VISUAL ASSETS
+- Icon style/library, size conventions, stroke width, color
+- Illustration style, image treatment, avatar style, decorative elements
+
+14. RESPONSIVE DESIGN SYSTEM
+- Breakpoints and how layout, typography, spacing, nav, and grids change across desktop/tablet/mobile
+
+15. ANIMATION & MOTION
+- Transitions, hover/entrance animations, micro-interactions, transform effects
+- Duration, easing functions, loading animations, with exact CSS values
+
+16. DESIGN TOKENS
+Consolidated list of all identifiable tokens (colors, typography, spacing, radius, borders, shadows, breakpoints, transitions, z-index), using actual variable/token names from the code.
+
+17. COMPONENT-LEVEL VISUAL SUMMARY
+Table with columns: Component | Background | Text | Border | Radius | Shadow | Typography | Key Visual Style
+Include all major reusable UI components.
+
+18. FINAL DESIGN SYSTEM SNAPSHOT
+Compact spec:
+- Design style:
+- Primary color:
+- Secondary color:
+- Accent color:
+- Background:
+- Surface:
+- Primary text:
+- Secondary text:
+- Border:
+- Main font:
+- Heading style:
+- Base font size:
+- Spacing unit:
+- Common radius:
+- Common shadow:
+- Button style:
+- Card style:
+- Overall contrast:
+- Overall visual characteristics:
+
+IMPORTANT RULES:
+- Do not describe the project's purpose, functionality, or business/domain context.
+- Do not suggest a redesign or critique implementation quality (except visual consistency/contrast issues).
+- Do not invent values not found or reasonably inferable from the code.
+- Clearly distinguish "exact values found in code" vs. "visually/inferentially estimated."
+- Prefer exact HEX, RGB, CSS variable names, px/rem values, and config values.
+- Analyze the ENTIRE project, not a single page/component.
+- If multiple themes exist (e.g. light/dark), document each separately.
+- Output should function as a complete, standalone, reverse-engineered visual design specification.

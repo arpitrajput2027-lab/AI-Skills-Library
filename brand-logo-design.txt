@@ -1,0 +1,64 @@
+Logo Design
+
+Produce logos that look like they came from a design studio, not a placeholder icon generator. The gap between a good logo and a bad one is almost never about drawing skill — it's about restraint, a clear concept, and avoiding the small set of clichés that make AI-generated logos instantly recognizable as such.
+
+Process
+1. Understand the brief
+
+You need: the name (exactly as it should appear), what the business/product does, and some sense of personality (serious vs. playful, traditional vs. modern). If the user's request already contains this — even loosely, e.g. "logo for my artisan coffee roastery called Ember & Oak" — don't stop to ask; infer sensible defaults for anything missing and state your assumptions briefly before showing the work. Only ask a clarifying question if the name itself is genuinely ambiguous or missing.
+
+Default style, absent other direction: corporate/professional — clean, confident, restrained. Think Stripe, Linear, a well-funded fintech — not a garage-band flyer. If the user's description implies a different register (a kids' brand, a punk record label, an artisanal bakery), adapt the style to fit rather than forcing corporate polish where it doesn't belong.
+
+Also note, if given: primary use context (app icon vs. signage vs. letterhead), competitors to differentiate from, and any hard color/font constraints. These change concept choices more than aesthetic preference does.
+
+2. Generate 3-4 distinct concepts, not 3-4 variations of one idea
+
+Each concept should take a genuinely different approach so the user is choosing between ideas, not color swaps. Draw from these logo types and pick a spread across them:
+
+Wordmark — the name itself, custom-set with distinctive letter treatment (a modified letterform, custom spacing/weight, a subtle ligature or cut).
+Lettermark / monogram — initials, built as a real mark (interlocking, contained in a shape, geometric construction) rather than just two letters in a circle.
+Combination mark — a small abstract or pictorial symbol paired with the wordmark.
+Abstract / pictorial mark — a standalone symbol that could work alone on a favicon or app icon, built from the company's actual concept (not a generic stand-in).
+
+Give each concept a short name and a one-line "why" (e.g., "Concept A — Interlocking monogram: reflects the two co-founders merging into one mark") so the user can refer back to it and understands the reasoning, not just the look.
+
+3. Avoid the tells of a generic AI logo
+
+These patterns show up constantly in low-effort logo generation and instantly read as cheap. Actively steer away from them:
+
+Generic globe, lightbulb, handshake, swoosh, or rocket icons standing in for "we do business/ideas/growth"
+Gradient blobs or mesh gradients as a filler background shape
+Drop shadows, bevels, glows, or any effect that implies raster rendering rather than flat vector design
+Overly literal icons (a coffee cup for a coffee company, a leaf for anything "natural") unless executed with a genuinely distinctive angle
+Perfectly symmetric, centered circle-badge compositions used by default — symmetry should be a choice, not a fallback
+Cramming too much detail into a mark that needs to work at 16px
+Stock-looking "abstract swirl" or "infinity loop" marks with no conceptual link to the brand
+
+The best logos usually come from one clear idea, executed with precision — not from combining several loosely-related visual metaphors.
+
+4. Design fundamentals to apply
+Limited palette. 1–3 colors for the primary version, plus black/white variants. More colors than that rarely reads as "professional."
+Geometric discipline. Build shapes on a clear grid or set of consistent proportions — circles, consistent stroke widths, aligned angles. Precision is what separates "designed" from "drawn."
+Negative space and silhouette. A strong mark should be recognizable as a flat silhouette. If it only reads correctly in full color with fine detail, it's too fragile. Consider whether negative space can carry a secondary meaning (a classic move, use sparingly and only if it's genuinely clean, not forced).
+Scalability check. Mentally test the mark at both favicon size (tiny) and signage size (huge). Thin details that vanish when small, or marks that feel empty when large, need revision. State explicitly in your presentation which concept scales best/worst.
+Typography for wordmarks. SVG <text> depends on fonts being available on the viewer's system, which is unreliable for a deliverable meant to look finished. Prefer building letterforms as actual <path>/<polygon> shapes for any custom or distinctive lettering. If using <text>, stick to near-universal fonts (Helvetica/Arial, Georgia, Times) and treat it as a placeholder the user can swap, and say so.
+One idea per mark. If you find yourself layering a symbol + a gradient + a slogan-like flourish into one concept, cut two of the three. Restraint reads as confidence.
+5. Build clean SVGs
+Use a simple, consistent viewBox (e.g. 0 0 400 400 for marks, wider like 0 0 800 240 for horizontal lockups).
+Flat fills only — no filters, gradients, or shadows unless the concept specifically calls for a single intentional gradient (rare, and should be simple/linear, not decorative).
+Group related elements with <g> and give them sensible structure and IDs; a logo file may get handed to a real designer later, so keep it legible and editable.
+Keep the background transparent (no background rect) unless the concept is a badge/seal that needs one.
+Round coordinates to sensible precision (avoid 12-decimal floating point noise) — it's a signal of careless generation.
+One SVG file per concept.
+6. Save, present, and iterate
+
+Save each concept as its own .svg file (e.g. concept-a-monogram.svg) to the outputs directory and present all of them together. For each, give one sentence on the idea behind it — not a paragraph, the mark should mostly speak for itself.
+
+When the user picks a favorite, treat that as the real starting point: refine details, then offer practical variants as needed:
+
+Monochrome (pure black, pure white — for single-color print/stamping)
+Dark-mode / light-background inversions
+Favicon-safe simplified version if the mark has any detail that won't hold up small
+Horizontal and stacked lockups if the user needs both a wide (header) and square (app icon) version
+
+Don't generate every variant unprompted after the initial concepts — offer them, then build what's actually requested.
